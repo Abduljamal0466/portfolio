@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { ArrowRight, ArrowUp, MousePointer2 } from 'lucide-react'
 import { magnetic } from '../ui/Elements'
+import { publicAsset } from '../../utils/assets'
 
 const labels = [
   ['AI Engineering', '#bcdcff', '#447db9'],
@@ -29,8 +30,8 @@ export function About() {
       <div className="about-content" data-reveal>
         <p className="label">About</p>
         <img
-          src="/images/abdul-jamal-220.webp"
-          srcSet="/images/abdul-jamal-220.webp 1x, /images/abdul-jamal-460.webp 2x"
+          src={publicAsset('images/abdul-jamal-220.webp')}
+          srcSet={`${publicAsset('images/abdul-jamal-220.webp')} 1x, ${publicAsset('images/abdul-jamal-460.webp')} 2x`}
           width="160"
           height="160"
           alt="Portrait of Abdul Jamal PA"

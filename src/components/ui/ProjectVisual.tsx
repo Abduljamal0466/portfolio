@@ -1,5 +1,6 @@
 import { BookOpen, ChevronDown, FileText, LayoutGrid, Sparkles } from 'lucide-react'
 import type { Project } from '../../data/projects'
+import { publicAsset } from '../../utils/assets'
 
 function ResumePreview({ detail }: { detail: boolean }) {
   return (
@@ -76,8 +77,8 @@ function PublishingPreview({ detail }: { detail: boolean }) {
       </div>
       <div className="publication-body">
         <img
-          src="/images/architecture-1120.webp"
-          srcSet="/images/architecture-480.webp 480w, /images/architecture-1120.webp 1120w"
+          src={publicAsset('images/architecture-1120.webp')}
+          srcSet={`${publicAsset('images/architecture-480.webp')} 480w, ${publicAsset('images/architecture-1120.webp')} 1120w`}
           sizes="(max-width: 750px) 80vw, 52vw"
           alt=""
           width="1120"

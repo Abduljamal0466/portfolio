@@ -262,12 +262,12 @@
   font-size: 3.7cqw;
   background: #eee8e2;
 }
-.mobile-preview::after {
-  content: '';
+.mobile-preview-image {
   display: block;
-  background: url('/images/architecture-480.webp') 80% 50% / cover;
   height: 52%;
   margin-top: 3cqw;
+  background-position: 80% 50%;
+  background-size: cover;
 }
 .security {
   background: radial-gradient(ellipse at 47% 90%, #26517a, #0b2033 65%, #081323);

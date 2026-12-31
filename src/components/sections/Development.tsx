@@ -1,6 +1,7 @@
 import { emailLink } from '../../data/personal'
 import { training } from '../../data/skills'
 import { SectionHeading, TextLink } from '../ui/Elements'
+import { publicAsset } from '../../utils/assets'
 
 function List({ items }: { items: readonly string[] }) {
   return (
@@ -104,7 +105,13 @@ export function Contact() {
   return (
     <section className="next-steps wrapper" data-tone="light" aria-labelledby="next-title">
       <SectionHeading id="next-title">
-        Good ideas <span aria-hidden className="inline-visual" /> deserve
+        Good ideas
+        <span
+          aria-hidden
+          className="inline-visual"
+          style={{ backgroundImage: `url("${publicAsset('images/atmosphere-1024.webp')}")` }}
+        />{' '}
+        deserve
         <br />
         intelligent execution.
       </SectionHeading>

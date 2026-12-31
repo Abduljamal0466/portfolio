@@ -246,7 +246,8 @@
   margin: 0 0.06em;
   border-radius: 0.065em;
   vertical-align: -0.07em;
-  background: url('/images/atmosphere-1024.webp') 70% 75% / 145%;
+  background-position: 70% 75%;
+  background-size: 145%;
   transition: background-position 0.8s var(--ease);
 }
 .next-steps h2:hover .inline-visual {

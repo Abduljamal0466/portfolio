@@ -1,17 +1,18 @@
 import { ArrowDown } from 'lucide-react'
 import { Grain, SectionHeading, TextLink } from '../ui/Elements'
 import { person } from '../../data/personal'
+import { publicAsset } from '../../utils/assets'
 
 export function Hero() {
   return (
     <section id="home" data-tone="dark" className="hero" aria-labelledby="hero-title">
       <div className="hero-art" aria-hidden>
         <img
-          src="/images/atmosphere-1672.webp"
+          src={publicAsset('images/atmosphere-1672.webp')}
           width="1672"
           height="941"
           alt=""
-          srcSet="/images/atmosphere-1024.webp 1024w, /images/atmosphere-1672.webp 1672w"
+          srcSet={`${publicAsset('images/atmosphere-1024.webp')} 1024w, ${publicAsset('images/atmosphere-1672.webp')} 1672w`}
           sizes="(max-width: 680px) 135vw, 100vw"
           fetchPriority="high"
         />

@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { Check, Fingerprint, Pause, Play, Plus, Terminal } from 'lucide-react'
 import { skills, technologies } from '../../data/skills'
 import { SectionHeading } from '../ui/Elements'
+import { publicAsset } from '../../utils/assets'
 
 type Discipline = (typeof skills)[number]
 
@@ -14,8 +15,8 @@ function SkillVisual({ id }: { id: Discipline['id'] }) {
           width="900"
           height="900"
           alt=""
-          src="/images/intelligence-900.webp"
-          srcSet="/images/intelligence-480.webp 480w, /images/intelligence-900.webp 900w"
+          src={publicAsset('images/intelligence-900.webp')}
+          srcSet={`${publicAsset('images/intelligence-480.webp')} 480w, ${publicAsset('images/intelligence-900.webp')} 900w`}
           sizes="(max-width: 740px) 90vw, 29vw"
         />
       )
@@ -30,7 +31,7 @@ function SkillVisual({ id }: { id: Discipline['id'] }) {
               width="480"
               height="320"
               alt=""
-              src="/images/architecture-480.webp"
+              src={publicAsset('images/architecture-480.webp')}
             />
             <em>Living spaces</em>
           </div>
@@ -41,6 +42,13 @@ function SkillVisual({ id }: { id: Discipline['id'] }) {
               <br />
               light.
             </em>
+            <div
+              aria-hidden
+              className="mobile-preview-image"
+              style={{
+                backgroundImage: `url("${publicAsset('images/architecture-480.webp')}")`,
+              }}
+            />
           </div>
         </div>
       )
