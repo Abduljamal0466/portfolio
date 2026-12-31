@@ -1,0 +1,215 @@
+@import 'tailwindcss';
+@import './navigation.css';
+@import './hero.css';
+@import './expertise.css';
+@import './projects.css';
+@import './profile.css';
+@import './responsive.css';
+
+@font-face {
+  font-family: Geist;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url('@fontsource-variable/geist/files/geist-latin-wght-normal.woff2') format('woff2');
+}
+@font-face {
+  font-family: Newsreader;
+  font-display: swap;
+  font-weight: 200 800;
+  src: url('@fontsource-variable/newsreader/files/newsreader-latin-wght-normal.woff2')
+    format('woff2');
+}
+@theme {
+  --font-sans: Geist, 'Helvetica Neue', Arial, sans-serif;
+  --font-serif: Newsreader, Georgia, serif;
+  --color-navy: #071c26;
+  --color-ocean: #153746;
+  --color-muted: #547582;
+  --color-paper: #f4f4f4;
+  --color-ink: #101010;
+  --color-mint: #b7d9ce;
+}
+@layer base {
+  :root {
+    --gutter: clamp(1.375rem, 7.5vw, 10rem);
+    --space: clamp(6.5rem, 12vw, 14rem);
+    --ease: cubic-bezier(0.22, 0.7, 0.22, 1);
+    --heading: clamp(2.4rem, 6vw, 6rem);
+    --copy: clamp(1.125rem, 1.45vw, 1.4rem);
+    --radius: 8px;
+    font-family: var(--font-sans);
+    font-synthesis: none;
+    color: var(--color-ink);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    letter-spacing: -0.02em;
+  }
+  body {
+    overflow-x: clip;
+  }
+  main {
+    background: var(--color-paper);
+  }
+  :focus-visible {
+    outline: 3px solid #4389da;
+    outline-offset: 6px;
+  }
+  [tabindex='-1']:focus {
+    outline: 0;
+  }
+  ::selection {
+    color: var(--color-navy);
+    background: var(--color-mint);
+  }
+  button,
+  a {
+    -webkit-tap-highlight-color: transparent;
+    cursor: pointer;
+  }
+  a,
+  button {
+    touch-action: manipulation;
+  }
+  button {
+    letter-spacing: inherit;
+  }
+  h1,
+  h2,
+  h3,
+  p {
+    margin: 0;
+  }
+  h1,
+  h2,
+  h3 {
+    font-weight: 520;
+    line-height: 1.1;
+    text-wrap: balance;
+  }
+  h2 {
+    font-size: clamp(2.15rem, 3.35vw, 3.25rem);
+    letter-spacing: -0.045em;
+  }
+  svg {
+    flex-shrink: 0;
+  }
+  img {
+    display: block;
+  }
+  [hidden] {
+    display: none !important;
+  }
+}
+
+@layer components {
+  .wrapper {
+    width: min(calc(100% - 2 * var(--gutter)), 1600px);
+    margin-inline: auto;
+  }
+  .label {
+    font-size: clamp(0.825rem, 1vw, 0.938rem);
+    font-weight: 500;
+    text-transform: uppercase;
+    line-height: 1.4;
+    letter-spacing: 0.012em;
+  }
+  .display {
+    font-size: var(--heading);
+    line-height: 1.055;
+    font-weight: 490;
+    text-transform: uppercase;
+    letter-spacing: -0.055em;
+    text-wrap: auto;
+  }
+  .editorial {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.25rem;
+    margin-top: clamp(4rem, 8vw, 9rem);
+  }
+  .editorial > :last-child {
+    font-size: clamp(1.3rem, 1.75vw, 1.77rem);
+    max-width: 32rem;
+    line-height: 1.38;
+    letter-spacing: -0.025em;
+  }
+  .line-link {
+    font-weight: 510;
+    font-size: clamp(1.025rem, 1.32vw, 1.3rem);
+    letter-spacing: -0.023em;
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1em;
+    padding: 0.28em 0 0.53em;
+    line-height: 1.3;
+    white-space: nowrap;
+    transition:
+      color 0.3s,
+      translate 0.35s var(--ease);
+  }
+  .line-link::before,
+  .line-link::after {
+    content: '';
+    height: 1px;
+    width: 100%;
+    bottom: 0;
+    left: 0;
+    position: absolute;
+    background: currentColor;
+    transition: transform 0.42s var(--ease);
+  }
+  .line-link::before {
+    transform-origin: left;
+    opacity: 0.82;
+  }
+  .line-link::after {
+    transform: scaleX(0);
+    transform-origin: right;
+  }
+  .line-link:hover::before {
+    transform: scaleX(0);
+    transform-origin: right;
+  }
+  .line-link:hover::after {
+    transition-delay: 0.19s;
+    transform: scaleX(1);
+    transform-origin: left;
+  }
+  .line-link > svg {
+    width: 1.1em;
+    height: 1.1em;
+    transition: transform 0.35s var(--ease);
+  }
+  .line-link:hover > svg {
+    transform: translateX(3px);
+  }
+}
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(13px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@keyframes float {
+  from {
+    translate: 0 -5px;
+  }
+  to {
+    translate: 0 6px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
